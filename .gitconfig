@@ -1,0 +1,67 @@
+[user]
+  name = Gavin McMullan
+  email = add@me.com
+[push]
+  default = simple
+[color]
+  ui = true  
+[color "branch"]
+  current = yellow bold
+  local = green bold
+  remote = cyan bold
+[color "diff"]
+  meta = yellow bold
+  frag = magenta bold
+  old = red bold
+  new = green bold
+  whitespace = red reverse
+[color "status"]
+  added = green bold
+  changed = yellow bold
+  untracked = red bold
+[commit]
+  verbose = true
+[format]
+  pretty = "%H %ci %ce %ae %d %s"
+[alias]
+  s = status -b
+  sp = stage -p
+  d = diff
+  co = checkout
+  cob = checkout -b
+  ci = commit
+  cm = commit -m
+  up = pull --rebase --prune
+  l = log --graph --oneline
+  ll = log --graph --topo-order --date=short --abbrev-commit --decorate --all --boundary --pretty=format:'%Cgreen%ad %Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen[%cn]%Creset %Cgreen%G?%Creset'
+  lll = log --graph --topo-order --date=iso --no-abbrev-commit --abbrev=40 --decorate --all --boundary --pretty=format:'%Cgreen%ad %Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen[%cn <%ce>]%Creset %Cgreen%G?%Creset'
+  cloner = clone --recursive --progress
+  prunebranches = !git fetch -p && git branch -vv | grep \": gone]\" | awk \"{print \\$1}\" | xargs -r git branch -d
+  mr = push -o merge_request.create
+  alias = ! git config --get-regexp ^alias\\. | sed -e s/^alias\\.// -e s/\\ /\\ =\\ /
+[init]
+  defaultBranch = main
+[core]
+  editor = vim
+  autocrlf = input
+[filter "lfs"]
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+[http]
+  receivepack = true
+[http]
+  sslVerify = false
+[merge]
+  conflictstyle = diff3
+  #ff = only
+[diff]
+  colorMoved = default
+  renames = copies
+[credential]
+  helper = cache
+[pull]
+  #ff = only
+[rebase]
+	autoStash = true
